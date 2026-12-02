@@ -75,11 +75,11 @@ jobs:
         run: |
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             # Tagged releases use the documented, device-ready defaults.
-            sudo ALPINE_BRANCH="$ALPINE_BRANCH" IMAGESIZE_MB=1536 SWAP_MB=512 \
+            sudo ALPINE_BRANCH="$ALPINE_BRANCH" IMAGESIZE_MB=1536 SWAP_MB=512 WITH_CHROMIUM=no \
               RELEASE_TAG="$GITHUB_REF_NAME" SOURCE_COMMIT="$GITHUB_SHA" ./build-image.sh
           else
             # Routine CI omits swap and uses a smaller image to save runner time.
-            sudo ALPINE_BRANCH="$ALPINE_BRANCH" IMAGESIZE_MB=1536 SWAP_MB=0 \
+            sudo ALPINE_BRANCH="$ALPINE_BRANCH" IMAGESIZE_MB=1536 SWAP_MB=0 WITH_CHROMIUM=no \
               ./build-image.sh
           fi
 
